@@ -1,0 +1,326 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tradition Tales | We Capture Your Stories</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400;0,700;1,400&family=Plus+Jakarta+Sans:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    <!-- Font Awesome for Social Icons -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.2/css/all.min.css">
+    <style>
+        :root { --gold: #D4A373; --dark: #1A1A1A; }
+        body { font-family: 'Plus Jakarta Sans', sans-serif; scroll-behavior: smooth; }
+        h1, h2, h3, .serif { font-family: 'Playfair Display', serif; }
+        .bg-gold { background-color: var(--gold); }
+        .text-gold { color: var(--gold); }
+        .hero-vignette { background: linear-gradient(to bottom, rgba(0,0,0,0.1), rgba(0,0,0,0.7)); }
+        
+        /* Modal for Sign In */
+        #loginModal { display: none; }
+        #loginModal.active { display: flex; animation: fadeIn 0.3s ease; }
+        @keyframes fadeIn { from { opacity: 0; } to { opacity: 1; } }
+
+        /* Masonry Gallery Hover */
+        .gallery-item { position: relative; overflow: hidden; border-radius: 12px; cursor: pointer; }
+        .gallery-item img { transition: transform 0.6s cubic-bezier(0.165, 0.84, 0.44, 1); width: 100%; object-fit: cover; }
+        .gallery-item:hover img { transform: scale(1.08); }
+        .gallery-overlay { position: absolute; inset: 0; background: rgba(0,0,0,0.3); opacity: 0; transition: 0.3s; display: flex; align-items: flex-end; padding: 20px; }
+        .gallery-item:hover .gallery-overlay { opacity: 1; }
+    </style>
+</head>
+<body class="bg-[#FCFCFC] text-gray-900">
+
+    <!-- SIGN IN MODAL -->
+    <div id="loginModal" class="fixed inset-0 z-[100] bg-black/70 backdrop-blur-sm items-center justify-center p-4">
+        <div class="bg-white w-full max-w-md rounded-3xl p-10 shadow-2xl relative">
+            <button onclick="toggleLogin()" class="absolute top-6 right-6 text-gray-300 hover:text-black text-2xl">&times;</button>
+            <div class="text-center mb-10">
+                <h3 class="serif text-3xl mb-2 italic">Tradition Tales</h3>
+                <p class="text-[10px] uppercase tracking-[0.3em] font-bold text-gray-400 italic text-gold">We Capture Your Stories</p>
+            </div>
+            <form class="space-y-6">
+                <input type="email" placeholder="Email Address" class="w-full border-b border-gray-100 py-3 outline-none focus:border-gold transition text-sm">
+                <input type="password" placeholder="Gallery Access Key" class="w-full border-b border-gray-100 py-3 outline-none focus:border-gold transition text-sm">
+                <button type="submit" class="w-full bg-black text-white py-4 rounded-full font-bold text-xs uppercase tracking-widest mt-4 hover:bg-gold transition shadow-lg">Sign In</button>
+            </form>
+            <div class="mt-8 flex justify-center gap-4 text-zinc-300">
+                <a href="#" class="hover:text-gold transition"><i class="fab fa-instagram"></i></a>
+                <a href="#" class="hover:text-gold transition"><i class="fab fa-tiktok"></i></a>
+                <a href="#" class="hover:text-gold transition"><i class="fab fa-facebook-f"></i></a>
+            </div>
+        </div>
+    </div>
+
+    <!-- Top Social & Contact Bar -->
+    <div class="bg-black text-white px-10 py-2.5 flex justify-between items-center text-[10px] uppercase tracking-widest font-bold">
+        <div class="hidden md:flex gap-6">
+            <span><i class="fas fa-location-dot text-gold mr-2"></i> Sydney, Australia</span>
+            <span><i class="fas fa-phone text-gold mr-2"></i> +61 433 662 616</span>
+        </div>
+        <div class="flex gap-5 items-center">
+            <a href="#" class="hover:text-gold transition"><i class="fab fa-facebook-f"></i></a>
+            <a href="#" class="hover:text-gold transition"><i class="fab fa-instagram"></i></a>
+            <a href="#" class="hover:text-gold transition"><i class="fab fa-tiktok"></i></a>
+            <span class="ml-4 border-l border-zinc-700 pl-4 text-zinc-400 italic">We capture your stories</span>
+        </div>
+    </div>
+
+    <!-- Main Navigation -->
+    <nav class="sticky top-0 z-50 bg-white/90 backdrop-blur-md border-b border-gray-50 px-6 lg:px-12 py-5 flex justify-between items-center">
+        <div class="flex items-center gap-4">
+            <div class="w-11 h-11 border-2 border-black rounded-full flex items-center justify-center font-bold text-lg">T</div>
+            <div class="leading-none">
+                <span class="block font-bold text-xl uppercase tracking-tighter">Tradition Tales</span>
+                <span class="text-[9px] uppercase tracking-[0.4em] text-gold font-extrabold italic">Photography</span>
+            </div>
+        </div>
+        
+        <div class="hidden lg:flex gap-10 text-[11px] font-bold uppercase tracking-[0.2em]">
+            <a href="#about" class="hover:text-gold transition">About</a>
+            <a href="#gallery" class="hover:text-gold transition">The Mosaic</a>
+            <a href="#pricing" class="hover:text-gold transition">Investment</a>
+            <a href="#contact" class="hover:text-gold transition">Inquire</a>
+        </div>
+
+        <div class="flex items-center gap-4">
+            <button onclick="toggleLogin()" class="text-[11px] font-bold uppercase tracking-[0.2em] px-6 py-2.5 rounded-full border border-zinc-100 hover:bg-zinc-50 transition flex items-center gap-2">
+                <i class="far fa-user text-[10px]"></i> Sign In
+            </button>
+            <a href="#contact" class="hidden sm:block bg-black text-white text-[11px] font-bold uppercase tracking-[0.2em] px-8 py-3 rounded-full hover:bg-gold transition shadow-md">
+                Book Shoot
+            </a>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="relative h-[85vh] flex items-center justify-center overflow-hidden">
+        <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2070" class="absolute inset-0 w-full h-full object-cover" alt="Hero Story">
+        <div class="absolute inset-0 hero-vignette"></div>
+        <div class="relative text-center text-white px-6">
+            <h1 class="text-6xl md:text-8xl mb-6 italic serif leading-tight">We capture your stories.</h1>
+            <p class="text-lg md:text-xl max-w-2xl mx-auto font-light leading-relaxed mb-12 opacity-90">
+                Australia's premier boutique studio for culturally nuanced storytelling. We preserve the rituals that connect you to home.
+            </p>
+            <div class="flex flex-col sm:flex-row gap-4 justify-center">
+                <a href="#gallery" class="bg-white text-black px-12 py-4 rounded-full font-bold uppercase text-[11px] tracking-widest hover:bg-gold hover:text-white transition">View Mosaic</a>
+                <a href="#pricing" class="bg-transparent border border-white px-12 py-4 rounded-full font-bold uppercase text-[11px] tracking-widest hover:bg-white hover:text-black transition">Pricing Tiers</a>
+            </div>
+        </div>
+    </header>
+
+    <!-- THE MOSAIC: ETHNICITY GALLERY -->
+    <section id="gallery" class="py-24 px-6 max-w-[1400px] mx-auto">
+        <div class="text-center mb-20">
+            <h2 class="text-4xl md:text-6xl mb-4 italic serif">The Mosaic.</h2>
+            <p class="text-zinc-400 text-[11px] uppercase tracking-[0.4em] font-bold">Capturing diverse heritage across Australia</p>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-4">
+            <div class="space-y-4">
+                <div class="gallery-item h-80">
+                    <img src="https://images.unsplash.com/photo-1544735038-179ad967864d?q=80&w=2070" class="h-full" alt="Nepali Ceremony">
+                    <div class="gallery-overlay"><span class="text-white text-[10px] uppercase font-bold tracking-widest">Nepali Traditions</span></div>
+                </div>
+                <div class="gallery-item h-[450px]">
+                    <img src="https://images.unsplash.com/photo-1528495127344-d99615929b8a?q=80&w=1974" class="h-full" alt="Thai Wedding">
+                    <div class="gallery-overlay"><span class="text-white text-[10px] uppercase font-bold tracking-widest">Thai Heritage Sydney</span></div>
+                </div>
+            </div>
+            <div class="space-y-4 pt-10">
+                <div class="gallery-item h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1523580494863-6f3031224c94?q=80&w=2070" class="h-full" alt="Chinese Graduation">
+                    <div class="gallery-overlay"><span class="text-white text-[10px] uppercase font-bold tracking-widest">East Asian Milestones</span></div>
+                </div>
+                <div class="gallery-item h-72">
+                    <img src="https://images.unsplash.com/photo-1511578314322-379afb476865?q=80&w=2069" class="h-full" alt="Filipino Event">
+                    <div class="gallery-overlay"><span class="text-white text-[10px] uppercase font-bold tracking-widest">Filipino Community</span></div>
+                </div>
+            </div>
+            <div class="space-y-4">
+                <div class="gallery-item h-72">
+                    <img src="https://images.unsplash.com/photo-1583939003579-730e3918a45a?q=80&w=1974" class="h-full" alt="Indian Tradition">
+                    <div class="gallery-overlay"><span class="text-white text-[10px] uppercase font-bold tracking-widest">Indian Wedding Rituals</span></div>
+                </div>
+                <div class="gallery-item h-[500px]">
+                    <img src="https://images.unsplash.com/photo-1519741497674-611481863552?q=80&w=2070" class="h-full" alt="Diverse Celebration">
+                    <div class="gallery-overlay"><span class="text-white text-[10px] uppercase font-bold tracking-widest">Multicultural Stories</span></div>
+                </div>
+            </div>
+            <div class="space-y-4 pt-10">
+                <div class="gallery-item h-[400px]">
+                    <img src="https://images.unsplash.com/photo-1511795409834-ef04bbd61622?q=80&w=2070" class="h-full" alt="Parramatta Event">
+                    <div class="gallery-overlay"><span class="text-white text-[10px] uppercase font-bold tracking-widest">Parramatta Corporate</span></div>
+                </div>
+                <div class="gallery-item h-80">
+                    <img src="https://images.unsplash.com/photo-1525130413817-d45c1d127c42?q=80&w=2070" class="h-full" alt="Thai Sydney">
+                    <div class="gallery-overlay"><span class="text-white text-[10px] uppercase font-bold tracking-widest">Thai Community Vibe</span></div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ABOUT SECTION (Updated with Tagline) -->
+    <section id="about" class="py-24 bg-zinc-50 border-y border-zinc-100">
+        <div class="max-w-6xl mx-auto px-6 grid lg:grid-cols-2 gap-20 items-center">
+            <div>
+                <h2 class="text-gold uppercase tracking-[0.4em] text-[10px] font-bold mb-6 italic">Our Core Concept</h2>
+                <h3 class="text-4xl md:text-5xl mb-8 serif leading-tight italic">We capture your stories, bridging worlds.</h3>
+                <p class="text-zinc-500 leading-relaxed mb-8">
+                    Living in Australia often comes with a sense of cultural displacement. Families celebrate major life milestones while feeling the "FOMO" of relatives back home. 
+                </p>
+                <p class="text-zinc-500 leading-relaxed mb-10">
+                    Traditional services lack the nuance to capture these specific rituals correctly. We provide high-end, professional event photography that "freezes time," allowing families across the ocean to feel as though they were in the room.
+                </p>
+                <div class="flex gap-12">
+                    <div>
+                        <span class="block text-3xl serif italic text-gold">4.9M+</span>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-zinc-400 italic">Multicultural Audience</span>
+                    </div>
+                    <div>
+                        <span class="block text-3xl serif italic text-gold">$75B</span>
+                        <span class="text-[10px] uppercase font-bold tracking-widest text-zinc-400 italic">Purchasing Power</span>
+                    </div>
+                </div>
+            </div>
+            <div class="relative">
+                <img src="https://images.unsplash.com/photo-1519225421980-715cb0215aed?q=80&w=2070" class="rounded-3xl shadow-2xl" alt="Cultural Ritual">
+                <div class="absolute -bottom-10 -left-10 bg-white p-8 rounded-2xl shadow-xl max-w-xs hidden md:block border-l-4 border-gold">
+                    <p class="text-xs italic font-serif leading-relaxed text-zinc-600 italic">"We handle the storytelling—preserving your moments with the care they deserve."</p>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- SOCIAL CONNECT -->
+    <section class="py-20 bg-zinc-900 text-white overflow-hidden">
+        <div class="max-w-7xl mx-auto px-6 grid md:grid-cols-2 gap-16 items-center">
+            <div>
+                <h2 class="text-4xl md:text-5xl mb-8 serif italic">Follow our tales.</h2>
+                <p class="text-zinc-400 mb-10 leading-relaxed">We share cultural BTS, "Model Shoots," and real-time stories on our social channels. Stay connected with the community.</p>
+                <div class="flex flex-wrap gap-4">
+                    <a href="#" class="bg-white/10 px-8 py-4 rounded-full flex items-center gap-3 hover:bg-gold transition shadow-lg">
+                        <i class="fab fa-tiktok"></i> <span class="text-[11px] font-bold uppercase tracking-widest">TikTok</span>
+                    </a>
+                    <a href="#" class="bg-white/10 px-8 py-4 rounded-full flex items-center gap-3 hover:bg-gold transition shadow-lg">
+                        <i class="fab fa-instagram"></i> <span class="text-[11px] font-bold uppercase tracking-widest">Instagram</span>
+                    </a>
+                    <a href="#" class="bg-white/10 px-8 py-4 rounded-full flex items-center gap-3 hover:bg-gold transition shadow-lg">
+                        <i class="fab fa-facebook-f"></i> <span class="text-[11px] font-bold uppercase tracking-widest">Facebook</span>
+                    </a>
+                </div>
+            </div>
+            <div class="grid grid-cols-2 gap-4 opacity-30">
+                <div class="h-40 bg-zinc-800 rounded-xl flex items-center justify-center text-zinc-500 font-serif italic text-xl">BTS</div>
+                <div class="h-40 bg-zinc-800 rounded-xl flex items-center justify-center text-zinc-500 font-serif italic text-xl">RITUALS</div>
+                <div class="h-40 bg-zinc-800 rounded-xl flex items-center justify-center text-zinc-500 font-serif italic text-xl">STORY</div>
+                <div class="h-40 bg-zinc-800 rounded-xl flex items-center justify-center text-zinc-500 font-serif italic text-xl">TALES</div>
+            </div>
+        </div>
+    </section>
+
+    <!-- INVESTMENT (Based on Page 8) -->
+    <section id="pricing" class="py-24 px-6 max-w-7xl mx-auto">
+        <div class="text-center mb-16">
+            <h2 class="text-4xl serif italic mb-4">Investment Tiers</h2>
+            <p class="text-zinc-400 text-[11px] uppercase tracking-widest font-bold italic">Specialized Photography Packages</p>
+        </div>
+        <div class="grid lg:grid-cols-3 gap-8">
+            <div class="p-10 rounded-3xl border border-zinc-100 flex flex-col hover:shadow-xl transition duration-500">
+                <h4 class="text-xl serif italic mb-1 text-gold">Eco-Lite</h4>
+                <p class="text-[9px] uppercase font-bold tracking-widest text-zinc-300 italic">Digital Focus</p>
+                <div class="text-4xl font-serif my-8 italic">$350</div>
+                <ul class="text-xs text-zinc-500 space-y-4 mb-10 flex-grow">
+                    <li>• 2 Hours Coverage</li>
+                    <li>• 1x Senior Student Staff</li>
+                    <li>• High-Res Digital Delivery</li>
+                    <li class="font-bold text-green-600 italic">• Sustainable "Green Nudge" Package</li>
+                </ul>
+                <button class="w-full py-4 border-2 border-black rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-black hover:text-white transition">Select Package</button>
+            </div>
+            <div class="p-10 rounded-3xl bg-zinc-50 ring-2 ring-black relative lg:-translate-y-4 flex flex-col shadow-2xl transition duration-500">
+                <span class="absolute top-0 right-10 -translate-y-1/2 bg-black text-white px-5 py-2 rounded-full text-[9px] font-bold uppercase tracking-widest italic">Most Requested</span>
+                <h4 class="text-xl serif italic mb-1 text-gold italic">Impact Bundle</h4>
+                <p class="text-[9px] uppercase font-bold tracking-widest text-zinc-300 italic">Gallery Collection</p>
+                <div class="text-4xl font-serif my-8 italic">$2,500</div>
+                <ul class="text-xs text-zinc-500 space-y-4 mb-10 flex-grow">
+                    <li>• 4 Hours Coverage</li>
+                    <li>• Associate + Student Team</li>
+                    <li>• 10x10" Flush Mount Album</li>
+                    <li>• Tasmanian Oak Framed Art</li>
+                    <li>• Full Commercial Use License</li>
+                </ul>
+                <button class="w-full py-4 bg-black text-white rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-gold transition">Select Package</button>
+            </div>
+            <div class="p-10 rounded-3xl border border-zinc-100 flex flex-col hover:shadow-xl transition duration-500">
+                <h4 class="text-xl serif italic mb-1 text-gold italic">Legacy & Reach</h4>
+                <p class="text-[9px] uppercase font-bold tracking-widest text-zinc-300 italic">Full Scale Story</p>
+                <div class="text-4xl font-serif my-8 italic">$5,500</div>
+                <ul class="text-xs text-zinc-500 space-y-4 mb-10 flex-grow">
+                    <li>• 8 Hours Coverage (Full Day)</li>
+                    <li>• Team of 3 Specialists</li>
+                    <li>• 12x12" Grand Heirloom Album</li>
+                    <li>• CASA Certified Drone Shots</li>
+                    <li class="font-bold">• 5% Community Fund Donation</li>
+                </ul>
+                <button class="w-full py-4 border-2 border-black rounded-xl font-bold uppercase text-[10px] tracking-widest hover:bg-black hover:text-white transition">Select Package</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer id="contact" class="bg-zinc-950 text-white pt-24 pb-12 px-6">
+        <div class="max-w-7xl mx-auto grid lg:grid-cols-2 gap-20 border-b border-zinc-900 pb-20">
+            <div>
+                <h2 class="text-5xl md:text-7xl serif italic mb-12">We capture your stories.</h2>
+                <div class="grid grid-cols-2 gap-8 text-[11px] font-bold uppercase tracking-[0.3em]">
+                    <div>
+                        <p class="text-gold mb-4 italic italic">The Studio</p>
+                        <p class="font-light text-zinc-500">62 Great Western Hghwy,<br>Parramatta, Sydney</p>
+                    </div>
+                    <div>
+                        <p class="text-gold mb-4 italic italic">Contact</p>
+                        <p class="font-light text-zinc-500">hello@traditiontales.com.au<br>+61 433 662 616</p>
+                    </div>
+                </div>
+                <div class="mt-12 flex gap-8 text-2xl text-zinc-700">
+                    <a href="#" class="hover:text-gold transition"><i class="fab fa-tiktok"></i></a>
+                    <a href="#" class="hover:text-gold transition"><i class="fab fa-instagram"></i></a>
+                    <a href="#" class="hover:text-gold transition"><i class="fab fa-facebook-f"></i></a>
+                </div>
+            </div>
+            <form class="space-y-4 bg-zinc-900/40 p-10 rounded-3xl border border-zinc-900">
+                <div class="grid grid-cols-2 gap-4">
+                    <input type="text" placeholder="Full Name" class="bg-transparent border-b border-zinc-800 py-4 outline-none focus:border-gold transition text-sm">
+                    <input type="email" placeholder="Email" class="bg-transparent border-b border-zinc-800 py-4 outline-none focus:border-gold transition text-sm">
+                </div>
+                <select class="w-full bg-transparent border-b border-zinc-800 py-4 outline-none text-zinc-500 text-sm">
+                    <option>Select Cultural Focus</option>
+                    <option>Nepali Wedding / Ceremony</option>
+                    <option>Chinese / East Asian Graduation</option>
+                    <option>Indian Traditional Ritual</option>
+                    <option>Filipino Family Event</option>
+                    <option>Thai Cultural Celebration</option>
+                </select>
+                <textarea placeholder="Describe the story you want us to capture..." class="w-full h-32 bg-transparent border-b border-zinc-800 py-4 outline-none focus:border-gold transition text-sm"></textarea>
+                <button class="w-full bg-white text-black py-5 rounded-full font-bold uppercase text-[11px] tracking-[0.3em] hover:bg-gold transition mt-6">Submit Inquiry</button>
+            </form>
+        </div>
+        <div class="max-w-7xl mx-auto pt-10 flex flex-col md:flex-row justify-between items-center gap-6 opacity-40">
+            <p class="text-[9px] uppercase tracking-widest italic">© 2024 Tradition Tales Photography | We capture your stories | CASA Certified</p>
+            <div class="flex gap-10 text-[10px] uppercase tracking-widest font-bold">
+                <a href="#" class="hover:text-gold">TikTok</a>
+                <a href="#" class="hover:text-gold">Instagram</a>
+                <a href="#" class="hover:text-gold">Facebook</a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        function toggleLogin() {
+            const modal = document.getElementById('loginModal');
+            modal.classList.toggle('active');
+        }
+    </script>
+</body>
+</html>
